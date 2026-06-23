@@ -22,7 +22,7 @@ const Navbar = () => {
       >
         <a href="#home">Home</a>
         <a href="#About">About</a>
-        <a href="Contact">Contact</a>
+        <a href="#contact">Contact</a>
       </div>
     </nav>
   );

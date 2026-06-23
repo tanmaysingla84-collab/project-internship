@@ -2,6 +2,8 @@ import React from 'react'
 import Card from './Components/Card'
 import Navbar from './Components/Navbar'
 import Cart from './Components/Cart'
+import Mainlanding from './Components/Mainlanding'
+import Myfirstusestate from './Components/Myfirstusestate'
 // import Visitingcard from './Visitingcard'
 
 
@@ -12,6 +14,7 @@ return(
 
 
 <div>
+  <Myfirstusestate/>
   <Navbar/>
 {/* <Visitingcard/> */}
 <div  style={{
@@ -93,7 +96,7 @@ promrp="M.R.P.: ₹3,999"
   />
 
   </div>
-
+<Mainlanding/>
 </div>
 
 
@@ -101,5 +104,5 @@ promrp="M.R.P.: ₹3,999"
 }
 
 
-
 export default App
+ 
