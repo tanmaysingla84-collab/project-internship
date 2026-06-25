@@ -1,26 +1,47 @@
-import React from 'react'
-import Card from './Components/Card'
+import React, {useState} from 'react'
+// import Card from './Components/Card'
 import Navbar from './Components/Navbar'
-import Cart from './Components/Cart'
+// import Cart from './Components/Cart'
 import Mainlanding from './Components/Mainlanding'
 import Myfirstusestate from './Components/Myfirstusestate'
 // import Visitingcard from './Visitingcard'
-
-
+import Checksyntheticevent from './Components/Checksyntheticevent'
+import Formvalidation from './Components/Formvalidation'
+// import { products } from './Components/Mainlanding'
 const App = () => {
-
-
+const [cart, setCart] = useState([]);
+const [showCart, setShowCart] = useState(false);
+const [search, setSearch] = useState("");
+  
 return(
 
 
 <div>
-  <Myfirstusestate/>
-  <Navbar/>
+  
+  {/* <Myfirstusestate/>
+  <Checksyntheticevent/> */}
+  <Formvalidation/>
+  <Navbar cart={cart} showCart={showCart} setShowCart={setShowCart} search={search} setSearch={setSearch} />
+  {showCart && <div style={{border: "1px solid black", padding: "10px", margin: "10px"}}>
+    <h2>Shopping Cart</h2>
+    {cart.length === 0 ? (
+      <h3>Your cart is empty</h3>) : (
+        cart.map((item) => (
+          <div
+            key={item.id}
+            style={{border: "1px solid black", padding: "10px", margin: "10px"}}>
+            <img src={item.image} alt={item.title} style={{width: "100px"}} />
+            <h3>{item.title}</h3>
+            <h3>Quantity: {item.quantity}</h3>
+          </div>
+        ))
+      )}
+    </div>}
 {/* <Visitingcard/> */}
 <div  style={{
   display:"flex"
 }}>
- <Card
+ {/* <Card
  productImage="https://m.media-amazon.com/images/I/61Ce-6B6x+L._AC_UY327_FMwebp_QL65_.jpg"
  productName="iphone"
  productPrice={50000}
@@ -35,7 +56,7 @@ return(
    productImage="https://images-eu.ssl-images-amazon.com/images/G/31/img23/Softlines_JWL_SH_GW_Assets/2024/BAU_BTF/Nov/Nov13/Shoes_low._SY116_CB541153107_.jpg"
     productName="shoes"
  productPrice={2000}
-   /> 
+   />  */}
 </div>
   <br />
 
@@ -44,7 +65,7 @@ return(
    
   }}>
 
-<Cart
+{/* <Cart
 proImage="https://images-eu.ssl-images-amazon.com/images/I/71nQIde8HCS._AC_UL165_SR165,165_.jpg"
 proName="Bacca Bucci Men Lace Up Running Shoes"
 prodisc="-50%"
@@ -93,10 +114,10 @@ proName="Adcom Shuffle Over Ear Wireless Bluetooth Headphones with Built-in Mic"
 prodisc="-76%"
 proPrice="₹949"
 promrp="M.R.P.: ₹3,999"
-  />
+  /> */}
 
   </div>
-<Mainlanding/>
+<Mainlanding cart={cart} setCart={setCart} search={search} setSearch={setSearch}  />
 </div>
 
 

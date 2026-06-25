@@ -1,6 +1,6 @@
 import React from "react";
-
-const Navbar = () => {
+// import Search from "./Search";
+const Navbar = ({ cart, showCart, setShowCart, search, setSearch }) => {
   return (
     <nav
       style={{
@@ -20,9 +20,36 @@ const Navbar = () => {
           marginTop: "20px",
         }}
       >
+        {/* <Search /> */}
+        <input
+          type="text"
+          placeholder="Search..."
+          style={{
+            padding: "20px 50px",
+            border: "1px solid #ccc",
+            borderRadius: "10px",
+            marginRight: "1000px",
+            marginBottom: "5px",
+          }}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
         <a href="#home">Home</a>
         <a href="#About">About</a>
         <a href="#contact">Contact</a>
+        <button
+          onClick={() => setShowCart(!showCart)}
+          style={{
+            padding: "10px",
+            backgroundColor: "#ADD8E6",
+            color: "blue",
+            border: "none",
+            borderRadius: "5px",
+            marginBottom: "50px",
+          }}
+        >
+          Cart ({cart.length})
+        </button>
       </div>
     </nav>
   );
