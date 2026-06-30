@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useState, useReducer} from 'react'
 // import Card from './Components/Card'
 import Navbar from './Components/Navbar'
 // import Cart from './Components/Cart'
@@ -8,116 +8,53 @@ import Myfirstusestate from './Components/Myfirstusestate'
 import Checksyntheticevent from './Components/Checksyntheticevent'
 import Formvalidation from './Components/Formvalidation'
 // import { products } from './Components/Mainlanding'
+import {Route, Routes} from 'react-router-dom'
+import About from './Components/About'
+// import home from './Components/Home'
+import Contact from './Components/Contact'
+import Counterusingusereducer from './Components/counterusingusereducer'
+import products from './Components/Products'
+import {cartReducer, initialState} from './Components/Cartreducer'
 const App = () => {
 const [cart, setCart] = useState([]);
 const [showCart, setShowCart] = useState(false);
 const [search, setSearch] = useState("");
-  
+  const [state, dispatch] = useReducer(cartReducer, initialState);
+  const [coupon, setCoupon] = useState("")
 return(
 
 
 <div>
-  
-  {/* <Myfirstusestate/>
-  <Checksyntheticevent/> */}
-  <Formvalidation/>
-  <Navbar cart={cart} showCart={showCart} setShowCart={setShowCart} search={search} setSearch={setSearch} />
-  {showCart && <div style={{border: "1px solid black", padding: "10px", margin: "10px"}}>
-    <h2>Shopping Cart</h2>
-    {cart.length === 0 ? (
-      <h3>Your cart is empty</h3>) : (
-        cart.map((item) => (
-          <div
-            key={item.id}
-            style={{border: "1px solid black", padding: "10px", margin: "10px"}}>
-            <img src={item.image} alt={item.title} style={{width: "100px"}} />
-            <h3>{item.title}</h3>
-            <h3>Quantity: {item.quantity}</h3>
+  <h1> shopping cart</h1>
+  <input type="number" placeholder='discount...' value={coupon} onChange={(e) => setCoupon(e.target.value)}/>
+  <h2>total: ${state.total}</h2>
+
+  {
+    products.map(product => (
+      <div key={product.id} style={{border: "1px solid black", padding: "10px", margin: "10px"}}>
+        <h3>{product.title}</h3>
+        <p>${product.price}</p>
+        <button onClick={() => dispatch({ type: 'ADD_ITEM', payload: product })}>
+          Add to Cart
+        </button>
+        <button onClick={() => dispatch({ type: 'REMOVE_ITEM', payload: product})}>remove</button>
+        <button onClick={() => dispatch({ type: 'INCREASE_QTY' , payload: product})}>+</button>
+        <button onClick={() => dispatch({ type: "APPLY_COUPON", payload:Number(coupon)})}>apply coupon</button>
+      </div>
+    ))
+  }
+    <h2> Cart </h2>
+        {state.cart.map((item)=>(
+          <div key={item.id}>
+            {item.title} - ${item.price}
+            <br />
+            Qty : {item.quantity}
+          <hr />
           </div>
-        ))
-      )}
-    </div>}
-{/* <Visitingcard/> */}
-<div  style={{
-  display:"flex"
-}}>
- {/* <Card
- productImage="https://m.media-amazon.com/images/I/61Ce-6B6x+L._AC_UY327_FMwebp_QL65_.jpg"
- productName="iphone"
- productPrice={50000}
-  />   
+        ))}
+            <button onClick={() => dispatch({ type: 'CLEAR_CART', })}>clear</button>
 
-   <Card
-   productImage="https://m.media-amazon.com/images/I/31jQc6x6rjL._SY300_SX300_QL70_FMwebp_.jpg"
-    productName="ipad"
- productPrice={40000}
-   /> 
-   <Card
-   productImage="https://images-eu.ssl-images-amazon.com/images/G/31/img23/Softlines_JWL_SH_GW_Assets/2024/BAU_BTF/Nov/Nov13/Shoes_low._SY116_CB541153107_.jpg"
-    productName="shoes"
- productPrice={2000}
-   />  */}
-</div>
-  <br />
-
-  <div style={{
-    display:"flex",
-   
-  }}>
-
-{/* <Cart
-proImage="https://images-eu.ssl-images-amazon.com/images/I/71nQIde8HCS._AC_UL165_SR165,165_.jpg"
-proName="Bacca Bucci Men Lace Up Running Shoes"
-prodisc="-50%"
-proPrice="₹1,499"
-promrp="M.R.P.: ₹2,999"
-  />
-<Cart
-proImage="https://images-eu.ssl-images-amazon.com/images/I/61Tix2-t7iL._AC_UL165_SR165,165_.jpg"
-proName="Apple iPad mini (A17 Pro): Apple Intelligence, 21.08 cm (8.3″)"
-prodisc="-5%"
-proPrice="₹47,399"
-promrp="M.R.P.: ₹49,900"
-  />
-<Cart
-proImage="https://images-eu.ssl-images-amazon.com/images/I/71-LzucxuHL._AC_UL165_SR165,165_.jpg"
-proName="ASIAN Powerkick-01 Men’s Sports Sneakers "
-prodisc="-57%"
-proPrice="₹1,079"
-promrp="M.R.P.: ₹2,499"
-  />
-<Cart
-proImage="https://images-eu.ssl-images-amazon.com/images/I/41iLLpfSWxL._AC_UL165_SR165,165_.jpg"
-proName="Apple Pencil Pro: Advanced Tools, Pixel-Perfect Precision, tilt and Pressure Sensitivity;"
-prodisc="-5%"
-proPrice="₹11,299"
-promrp="M.R.P.: ₹11,900"
-  />
-<Cart
-proImage="https://images-eu.ssl-images-amazon.com/images/I/6157WaPyAyL._AC_UL165_SR165,165_.jpg"
-proName="Bacca Bucci Men's Energy Afterburn Disruptor Sneakers"
-prodisc="-60%"
-proPrice="₹999"
-promrp="M.R.P.: ₹2,499"
-  />
-<Cart
-proImage="https://images-eu.ssl-images-amazon.com/images/I/61kMIKm23VL._AC_UL165_SR165,165_.jpg"
-proName="Apple iPad 11″: A16 chip, 27.69 cm (11″) Model, Liquid Retina Display, 128GB, Wi-Fi"
-prodisc="-10% "
-proPrice="₹34,900"
-promrp="M.R.P.: ₹36,999"
-
-  />
-<Cart
-proImage="https://m.media-amazon.com/images/I/41N27+eJD8L._SY300_SX300_QL70_FMwebp_.jpg"
-proName="Adcom Shuffle Over Ear Wireless Bluetooth Headphones with Built-in Mic"
-prodisc="-76%"
-proPrice="₹949"
-promrp="M.R.P.: ₹3,999"
-  /> */}
-
-  </div>
-<Mainlanding cart={cart} setCart={setCart} search={search} setSearch={setSearch}  />
+{/* <Mainlanding cart={cart} setCart={setCart} search={search} setSearch={setSearch}  /> */}
 </div>
 
 

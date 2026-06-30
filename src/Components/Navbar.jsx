@@ -1,4 +1,8 @@
 import React from "react";
+import { Link, NavLink } from "react-router-dom";
+// import home from "./home";
+import About from "./About";
+import Contact from "./Contact";
 // import Search from "./Search";
 const Navbar = ({ cart, showCart, setShowCart, search, setSearch }) => {
   return (
@@ -34,9 +38,9 @@ const Navbar = ({ cart, showCart, setShowCart, search, setSearch }) => {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <a href="#home">Home</a>
-        <a href="#About">About</a>
-        <a href="#contact">Contact</a>
+        <NavLink to="/">Home</NavLink>
+        <NavLink to="/About">About</NavLink>
+        <NavLink to="/Contact">Contact</NavLink>
         <button
           onClick={() => setShowCart(!showCart)}
           style={{
@@ -50,6 +54,8 @@ const Navbar = ({ cart, showCart, setShowCart, search, setSearch }) => {
         >
           Cart ({cart.length})
         </button>
+       
+        {/* <Link to="/form">Form</Link> */}
       </div>
     </nav>
   );

@@ -1,0 +1,47 @@
+   const products = [
+    {
+      id: 1,
+      title: "iPhone 15",
+      price: 15000,
+      category: "Smartphone",
+      rating: 4.8,
+      stock: 15,
+      image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",
+      description: "Latest iPhone",
+      quantity: 0,
+    },
+    {
+      id: 2,
+      title: "Samsung Galaxy S23",
+        price: 12000,
+      category: "Smartphone",
+      rating: 4.5,
+      stock: 10,
+      image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",
+      description: "Latest Samsung Phone",
+      quantity: 0,
+    },
+    {
+      id: 3,
+      title: "OnePlus 11",
+        price: 10000,
+      category: "Smartphone",
+      rating: 4.6,
+      stock: 8,
+      image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",
+      description: "Latest OnePlus Phone",
+      quantity: 0,
+    },
+    {
+      id: 4,
+      title: "Tshirt",
+        price: 500,
+      category: "Clothing",
+      rating: 4.2,
+      stock: 30,
+      image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",
+      description: "Comfortable Tshirt",
+      quantity: 0,
+    }]
+
+    export default products
